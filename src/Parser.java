@@ -1,8 +1,8 @@
 public class Parser {
     public static String infixToPostfix(String exp){
-        int i=0;
+        int i=exp.length()-1;
         int j=0;
-        while (i<exp.length()){
+        while (i>=0){
             if (exp.charAt(i)=='^'){
                 j=i-2;
                 if (j>0 && exp.charAt(j)==')'){
@@ -42,7 +42,7 @@ public class Parser {
                 }
 
             }
-            i++;
+            i--;
         }
         return exp;
     }
