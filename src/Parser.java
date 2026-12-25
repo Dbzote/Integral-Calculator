@@ -55,7 +55,7 @@ public class Parser {
                     if (exp.charAt(j)!=' '){
                         exp=exp+")";
                     } else {
-                        exp=exp.substring(0, j+1)+")"+exp.substring(j+1);
+                        exp=exp.substring(0, j)+")"+exp.substring(j);
                     }
                 }
 
