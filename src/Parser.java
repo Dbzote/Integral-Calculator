@@ -7,7 +7,17 @@ public class Parser {
                 j=i-2;
                 if (j>0 && exp.charAt(j)==')'){
                     j--;
-                    while (j>0 && exp.charAt(j)!='('){
+                    int a=0;
+                    while (j>0){
+                        if (a==0 && exp.charAt(j)=='('){
+                            break;
+                        }
+                        if (exp.charAt(j)==')'){
+                            a++;
+                        }
+                        if (exp.charAt(j)=='('){
+                            a--;
+                        }
                         j--;
                     }
                     exp=exp.substring(0, j)+"("+exp.substring(j);
@@ -26,7 +36,15 @@ public class Parser {
                 j=i+2;
                 if (j<exp.length()-1 && exp.charAt(j)=='('){
                     j++;
-                    while (j<exp.length()-1 && exp.charAt(j)!=')'){
+                    int a=0;
+                    while (j<exp.length()-1){
+                        if (a==0 && exp.charAt(j)==')'){
+                            break;
+                        } else if (exp.charAt(j)=='('){
+                            a++;
+                        } else if (exp.charAt(j)==')'){
+                            a--;
+                        }
                         j++;
                     }
                     exp=exp.substring(0,j)+")"+exp.substring(j);
